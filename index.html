@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema en mantenimiento</title>
+  <meta name="description" content="Página de mantenimiento – estaremos de vuelta pronto." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M22.7 19.3l-5.9-5.9a7.3 7.3 0 1 0-3.4 3.5l5.9 5.9a2.5 2.5 0 0 0 3.4-3.5ZM4 10.2A6.2 6.2 0 1 1 16.4 14a1 1 0 0 0-.2.9l6.3 6.3a.9.9 0 0 1-1.4 1.4L14.8 16.3a1 1 0 0 0-.9-.2A6.2 6.2 0 0 1 4 10.2Z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0f172a;       /* slate-900 */
+      --bg-accent: #111827;/* gray-900 */
+      --card: #0b1023cc;   /* translucent */
+      --text: #e5e7eb;     /* gray-200 */
+      --muted: #94a3b8;    /* slate-400 */
+      --primary: #22d3ee;  /* cyan-400 */
+      --primary-2: #818cf8;/* indigo-400 */
+      --success: #34d399;  /* emerald-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;        /* slate-50 */
+        --bg-accent: #e2e8f0;  /* slate-200 */
+        --card: #ffffffcc;     /* translucent */
+        --text: #0f172a;       /* slate-900 */
+        --muted: #475569;      /* slate-600 */
+        --shadow: 0 10px 30px rgba(2,6,23,.15);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1000px 600px at 20% 10%, rgba(34,211,238,.15), transparent 60%),
+                  radial-gradient(900px 500px at 80% 90%, rgba(129,140,248,.18), transparent 60%),
+                  linear-gradient(160deg, var(--bg), var(--bg-accent));
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+    .container {
+      width: min(820px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(10px) saturate(120%);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 4vw, 40px);
+      position: relative;
+      overflow: hidden;
+    }
+    .glow {
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      background: conic-gradient(from 180deg at 50% 50%,
+        rgba(34,211,238,.15), rgba(129,140,248,.15), rgba(20,184,166,.15), rgba(34,211,238,.15));
+      mask: radial-gradient(circle at 50% -20%, transparent 30%, black 55%);
+      filter: blur(18px) saturate(130%);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 10px 0 0 0;
+      font-size: clamp(24px, 4.3vw, 36px);
+      line-height: 1.15;
+    }
+    p.lead {
+      margin: 12px 0 0 0;
+      color: var(--muted);
+      font-size: clamp(14px, 2.5vw, 18px);
+    }
+    .actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+      will-change: transform;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #0b1023;
+      box-shadow: 0 10px 24px rgba(130,140,248,.25), 0 6px 16px rgba(34,211,238,.2);
+    }
+    .btn.secondary {
+      background: transparent;
+      border-color: rgba(255,255,255,.25);
+      color: var(--text);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .status {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat .label { color: var(--muted); font-size: 12px; }
+    .stat .value { font-weight: 700; margin-top: 6px; font-size: 16px; }
+
+    .illustration { margin-left: auto; }
+    .icon-wrap {
+      width: clamp(84px, 12vw, 120px);
+      height: clamp(84px, 12vw, 120px);
+      display: grid; place-items: center;
+      border-radius: 28px;
+      background: radial-gradient(80px 80px at 30% 20%, rgba(34,211,238,.25), transparent 60%),
+                  radial-gradient(100px 80px at 80% 80%, rgba(129,140,248,.28), transparent 60%),
+                  linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.25);
+      box-shadow: var(--shadow);
+    }
+    svg { display: block; }
+    .gear { transform-origin: 12px 12px; animation: spin 7s linear infinite; }
+    .wrench { animation: float 3s ease-in-out infinite; }
+    @keyframes spin { from { transform: rotate(0) } to { transform: rotate(360deg) } }
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+
+    footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+    .sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+
+    @media (max-width: 700px) {
+      header { flex-direction: column-reverse; text-align: center; }
+      .illustration { margin: 0 0 10px 0; }
+      .status { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="title">
+    <div class="glow" aria-hidden="true"></div>
+    <header>
+      <div class="copy">
+        <span class="badge" aria-live="polite" aria-atomic="true">
+          <span class="dot" aria-hidden="true">🔧</span>
+          Mantenimiento en curso
+        </span>
+        <h1 id="title">Estamos realizando tareas de mantenimiento</h1>
+        <p class="lead">
+          Para mejorar tu experiencia, el sistema se encuentra temporalmente no disponible.
+          Estaremos de vuelta muy pronto.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#" id="retryBtn" role="button" aria-label="Reintentar">
+            <span>Reintentar</span>
+          </a>
+          <a class="btn secondary" href="mailto:soporte@tudominio.com" role="button" aria-label="Contactar soporte" target="_blank">
+            Contactar soporte
+          </a>
+        </div>
+        <section class="status" aria-label="Estado del sistema">
+          <div class="stat" aria-live="polite">
+            <div class="label">Estado</div>
+            <div class="value" id="statusValue">Trabajando…</div>
+          </div>
+          <div class="stat">
+            <div class="label">Última comprobación</div>
+            <div class="value" id="checkedAt">—</div>
+          </div>
+          <div class="stat">
+            <div class="label">ETA estimado</div>
+            <div class="value" id="eta">Pronto</div>
+          </div>
+        </section>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <div class="icon-wrap">
+          <!-- Ilustración: engranaje + llave -->
+          <svg width="96" height="96" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path class="gear" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.94-2.5c.04-.33.06-.66.06-1s-.02-.67-.06-1l2.02-1.58a.5.5 0 0 0 .12-.64l-1.91-3.3a.5.5 0 0 0-.6-.22l-2.38.96a7.98 7.98 0 0 0-1.73-1l-.36-2.54A.5.5 0 0 0 12.6 0h-3.2a.5.5 0 0 0-.49.42L8.55 2.96a7.98 7.98 0 0 0-1.73 1l-2.38-.96a.5.5 0 0 0-.6.22L1.93 6.52a.5.5 0 0 0 .12.64L4.07 8.74c-.04.33-.06.66-.06 1s.02.67.06 1L2.05 12.3a.5.5 0 0 0-.12.64l1.91 3.3a.5.5 0 0 0 .6.22l2.38-.96c.53.41 1.11.75 1.73 1l.36 2.54c.04.24.25.42.49.42h3.2c.24 0 .45-.18.49-.42l.36-2.54c.62-.25 1.2-.59 1.73-1l2.38.96a.5.5 0 0 0 .6-.22l1.91-3.3a.5.5 0 0 0-.12-.64L19.94 12.5Z" fill="currentColor" opacity=".9"/>
+            <path class="wrench" d="M21.7 5.3a4 4 0 0 1-5.49 5.49l-6.9 6.9a2 2 0 1 1-2.83-2.83l6.9-6.9A4 4 0 0 1 21.7 5.3ZM6 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+    <footer>
+      Si estás viendo esta página, podría tratarse de un mantenimiento programado.
+      Gracias por tu paciencia.
+    </footer>
+  </main>
+
+  <script>
+    // Utilidades sencillas de la página
+    (function() {
+      const byId = (id) => document.getElementById(id);
+      const checkedAt = byId('checkedAt');
+      const statusValue = byId('statusValue');
+      const retryBtn = byId('retryBtn');
+
+      function formatTime(date){
+        return new Intl.DateTimeFormat(navigator.language || 'es', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        }).format(date);
+      }
+
+      function updateCheckTime(){
+        checkedAt.textContent = formatTime(new Date());
+      }
+
+      updateCheckTime();
+      setInterval(updateCheckTime, 1000);
+
+      retryBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        statusValue.textContent = 'Comprobando…';
+        // Simulación de comprobación rápida antes del reload real
+        setTimeout(() => {
+          window.location.reload();
+        }, 500);
+      });
+    })();
+  </script>
+</body>
+</html>
